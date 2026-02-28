@@ -34,7 +34,7 @@ export async function registerRoutes(
       
       // Step 1: Agent 1 - Prompt Engineering
       const promptEngineeringResponse = await openai.chat.completions.create({
-        model: "minimax/minimax-m2:free",
+        model: "arcee-ai/trinity-large-preview:free",
         messages: [
           {
             role: "system",
@@ -51,7 +51,7 @@ export async function registerRoutes(
       
       // Step 2: Agent 2 - Content Generation
       const generationResponse = await openai.chat.completions.create({
-        model: "minimax/minimax-m2:free",
+        model: "arcee-ai/trinity-large-preview:free",
         messages: [
           {
             role: "system",
@@ -134,7 +134,7 @@ Keep your answers concise and directly related to the document.`
       ];
 
       const stream = await openai.chat.completions.create({
-        model: "minimax/minimax-m2:free",
+        model: "arcee-ai/trinity-large-preview:free",
         messages: chatMessages,
         stream: true,
       });
