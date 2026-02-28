@@ -6,8 +6,8 @@ import { z } from "zod";
 import OpenAI from "openai";
 
 const openai = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+  apiKey: process.env.SESSION_SECRET || "dummy", // Fallback to avoid crash if secret not set yet
+  baseURL: "https://openrouter.ai/api/v1",
 });
 
 export async function registerRoutes(
@@ -34,7 +34,7 @@ export async function registerRoutes(
       
       // Step 1: Agent 1 - Prompt Engineering
       const promptEngineeringResponse = await openai.chat.completions.create({
-        model: "gpt-5.2",
+        model: "minimax/minimax-m2:free",
         messages: [
           {
             role: "system",
@@ -51,7 +51,7 @@ export async function registerRoutes(
       
       // Step 2: Agent 2 - Content Generation
       const generationResponse = await openai.chat.completions.create({
-        model: "gpt-5.2",
+        model: "minimax/minimax-m2:free",
         messages: [
           {
             role: "system",
@@ -134,7 +134,7 @@ Keep your answers concise and directly related to the document.`
       ];
 
       const stream = await openai.chat.completions.create({
-        model: "gpt-5.2",
+        model: "minimax/minimax-m2:free",
         messages: chatMessages,
         stream: true,
       });
